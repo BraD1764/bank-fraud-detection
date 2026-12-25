@@ -6,6 +6,8 @@ spark = (
     SparkSession.builder
     .appName("BankFraudDetection")
     .config("spark.sql.shuffle.partitions", "3")
+    .config("spark.hadoop.hadoop.native.lib", "false")
+.config("spark.hadoop.io.native.lib.available", "false")
     .getOrCreate()
 )
 
@@ -46,6 +48,7 @@ query = (
     .format("console")
     .outputMode("append")
     .option("truncate", False)
+    .option("checkpointLocation", "/tmp/spark-checkpoint")
     .start()
 )
 
