@@ -45,9 +45,9 @@ flagged = transactions.withColumn(
 
 query = (
     flagged.writeStream
-    .format("console")
+    .format("parquet")
     .outputMode("append")
-    .option("truncate", False)
+    .option("path", "/app/data/output")
     .option("checkpointLocation", "/tmp/spark-checkpoint")
     .start()
 )
