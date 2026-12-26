@@ -1,0 +1,4 @@
+rule_name,merchant_category,amount_threshold,is_active
+high_amount_all,ALL,8000,true
+high_amount_travel,travel,5000,true
+high_amount_electronics,electronics,6000,true
