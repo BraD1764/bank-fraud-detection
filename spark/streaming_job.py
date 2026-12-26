@@ -1,4 +1,9 @@
-import pandas as pd
+import csv
+
+with open("/app/data/rules/fraud_thresholds.csv") as f:
+    rules = list(csv.DictReader(f))
+threshold = float(next(r["amount_threshold"] for r in rules if r["rule_name"] == "high_amount_all"))
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, from_json, window, count, sum as _sum, when
 from pyspark.sql.types import StructType, StructField, StringType, DoubleType
