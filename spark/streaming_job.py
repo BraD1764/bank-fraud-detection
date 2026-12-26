@@ -1,3 +1,4 @@
+import pandas as pd
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, from_json, window, count, sum as _sum, when
 from pyspark.sql.types import StructType, StructField, StringType, DoubleType
@@ -6,8 +7,6 @@ spark = (
     SparkSession.builder
     .appName("BankFraudDetection")
     .config("spark.sql.shuffle.partitions", "3")
-    .config("spark.hadoop.hadoop.native.lib", "false")
-.config("spark.hadoop.io.native.lib.available", "false")
     .getOrCreate()
 )
 
@@ -37,10 +36,12 @@ transactions = (
     .select("tx.*")
 )
 
-# Fraud rule: flag transactions above 8000 as suspicious
+rules = pd.read_csv("/app/data/rules/fraud_thresholds.csv")
+threshold = float(rules.loc[rules["rule_name"] == "high_amount_all", "amount_threshold"].iloc[0])
+
 flagged = transactions.withColumn(
     "is_fraud_suspected",
-    when(col("amount") > 8000, True).otherwise(False)
+    when(col("amount") > threshold, True).otherwise(False)
 )
 
 query = (
