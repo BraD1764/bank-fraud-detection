@@ -42,8 +42,6 @@ transactions = (
 )
 
 
-threshold = float(rules.loc[rules["rule_name"] == "high_amount_all", "amount_threshold"].iloc[0])
-
 flagged = transactions.withColumn(
     "is_fraud_suspected",
     when(col("amount") > threshold, True).otherwise(False)
